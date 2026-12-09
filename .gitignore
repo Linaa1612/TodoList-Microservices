@@ -1,0 +1,9 @@
+# Ne jamais publier la clé privée RSA
+auth-service/config/jwt/private.pem
+
+# Fichiers systèmes et dépendances
+.DS_Store
+node_modules/
+vendor/
+bin/
+obj/

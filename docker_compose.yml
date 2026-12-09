@@ -1,0 +1,84 @@
+services:
+  # 1. API Gateway (Point d'entrée unique sur localhost:4000)
+  gateway:
+    build: ./gateway
+    container_name: api_gateway
+    ports:
+      - "4000:80"
+    depends_on:
+      - frontend
+      - auth-service
+      - todo-service
+    networks:
+      - microservices-net
+
+  # 2. Frontend React
+  frontend:
+    build: ./frontend
+    container_name: react_frontend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - microservices-net
+
+  # 3. Microservice Auth (Symfony)
+  auth-service:
+    build: ./auth-service
+    container_name: symfony_auth
+    volumes:
+      - ./auth-service:/var/www/html
+    environment:
+      DATABASE_URL: "mysql://auth_user:auth_pass@auth-db:3306/auth_db?serverVersion=8.0"
+      JWT_SECRET_KEY: "%kernel.project_dir%/config/jwt/private.pem"
+      JWT_PUBLIC_KEY: "%kernel.project_dir%/config/jwt/public.pem"
+    depends_on:
+      - auth-db
+    networks:
+      - microservices-net
+
+  # 4. Base de données MySQL (pour Symfony)
+  auth-db:
+    image: mysql:8.0
+    container_name: mysql_auth_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: auth_db
+      MYSQL_USER: auth_user
+      MYSQL_PASSWORD: auth_pass
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - microservices-net
+
+  # 5. Microservice Todos (.NET)
+  todo-service:
+    build: ./todo-service
+    container_name: dotnet_todos
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=todo-db;Port=5432;Database=todos_db;Username=todo_user;Password=todo_pass"
+    depends_on:
+      - todo-db
+    networks:
+      - microservices-net
+
+  # 6. Base de données PostgreSQL (pour .NET)
+  todo-db:
+    image: postgres:16-alpine
+    container_name: postgres_todo_db
+    environment:
+      POSTGRES_DB: todos_db
+      POSTGRES_USER: todo_user
+      POSTGRES_PASSWORD: todo_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - microservices-net
+
+networks:
+  microservices-net:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  postgres_data:
