@@ -1,0 +1,1 @@
+// Script de vérification du token RSA
