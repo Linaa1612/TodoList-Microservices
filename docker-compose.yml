@@ -75,6 +75,14 @@ services:
     networks:
       - microservices-net
 
+  adminer:
+    image: adminer
+    container_name: db_viewer
+    ports:
+      - "8080:8080"
+    networks:
+      - microservices-net
+
 networks:
   microservices-net:
     driver: bridge
