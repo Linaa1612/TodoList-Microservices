@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import AuthForm from './components/AuthForm';
+import TodoList from './components/TodoList';
 
 function App() {
   const [userEmail, setUserEmail] = useState(() => localStorage.getItem('userEmail'));
@@ -26,10 +27,7 @@ function App() {
         </button>
       </header>
 
-      <main style={{ marginTop: '24px', padding: '20px', backgroundColor: '#f8fafc', borderRadius: '8px', textAlign: 'center', color: '#475569' }}>
-        <p>Authentification JWT réussie !</p>
-        <p>Prochaine étape : connecter le microservice <strong>.NET</strong> pour afficher et gérer tes tâches ici.</p>
-      </main>
+      <TodoList />
     </div>
   );
 }
