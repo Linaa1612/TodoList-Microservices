@@ -1,5 +1,3 @@
-// Script de vérification du token RSA
-
 import fs from 'fs';
 
 // Chargement de la clé publique au démarrage
@@ -14,6 +12,7 @@ let publicKeyPromise = crypto.subtle.importKey(
     false,
     ['verify']
 );
+
 
 async function validate(r) {
     const authHeader = r.headersIn['Authorization'];
@@ -48,11 +47,22 @@ async function validate(r) {
         }
 
         // Token valide : on transmet l'ID utilisateur au service .NET via un header
-        r.headersOut['X-User-Id'] = payload.id || payload.sub || '';
+        r.headersOut['X-User-Id'] = payload.username || payload.email || payload.sub || '';
         r.return(200);
     } catch (e) {
         r.return(401, JSON.stringify({ error: 'Erreur de vérification JWT' }));
     }
 }
 
-export default { validate };
+function getUserId(r) {
+    const authHeader = r.headersIn['Authorization'];
+    if (!authHeader || !authHeader.startsWith('Bearer ')) return '';
+    try {
+        const parts = authHeader.slice(7).split('.');
+        const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString());
+        return payload.username || payload.email || payload.sub || '';
+    } catch (e) {
+        return '';
+    }
+}
+export default { validate,getUserId };
