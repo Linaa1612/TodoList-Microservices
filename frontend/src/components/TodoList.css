@@ -880,3 +880,112 @@ body,
     gap: 1px;
   }
 }
+
+
+/* ========================================
+   TOPBAR ACTIONS
+======================================== */
+
+.todo-topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+}
+
+/* Logout Button */
+.todo-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 17px;
+
+  border: 1px solid #e5d9f7;
+  border-radius: 11px;
+
+  color: #7135d7;
+  background: rgba(255, 255, 255, 0.85);
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background .25s ease,
+    color .25s ease,
+    border-color .25s ease,
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.todo-logout-btn svg {
+  width: 18px;
+  height: 18px;
+
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  transition: transform .25s ease;
+}
+
+.todo-logout-btn:hover {
+  color: white;
+  background: linear-gradient(105deg, #9258ed, #6c28d2);
+  border-color: #7135d7;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 7px 18px rgba(113, 53, 215, .22);
+}
+
+.todo-logout-btn:hover svg {
+  transform: translateX(2px);
+}
+
+.todo-logout-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.todo-logout-btn:focus-visible {
+  outline: 3px solid rgba(113, 53, 215, .25);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   RESPONSIVE LOGOUT
+======================================== */
+
+@media (max-width: 700px) {
+  .todo-topbar-actions {
+    gap: 8px;
+  }
+
+  .todo-logout-btn {
+    gap: 6px;
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  .todo-logout-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 390px) {
+  .todo-topbar-actions {
+    gap: 5px;
+  }
+
+  .todo-logout-btn {
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+}
